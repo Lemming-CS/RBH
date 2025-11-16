@@ -1,0 +1,120 @@
+[gd_scene load_steps=19 format=3 uid="uid://cn1kaqduahjmr"]
+
+[ext_resource type="Script" uid="uid://b5luw1nkmsuo5" path="res://Enemies/sentry.gd" id="1_2n0fh"]
+[ext_resource type="Script" uid="uid://cbafpfivl3iag" path="res://Enemies/Enemies.gd" id="1_lsa45"]
+[ext_resource type="Texture2D" uid="uid://d0hxrnaeumeet" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Players/Fiery Imp/idle/idle-preview.png" id="2_i3epa"]
+[ext_resource type="Texture2D" uid="uid://cn7dn4wywb7rq" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Players/Fiery Imp/shot/Sprites/shot-1.png" id="3_lsa45"]
+[ext_resource type="Texture2D" uid="uid://c8klemob5qqal" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Players/Fiery Imp/shot/Sprites/shot-2.png" id="4_bg0ll"]
+[ext_resource type="Texture2D" uid="uid://c3nkx7bi2qtgt" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Players/Fiery Imp/shot/Sprites/shot-3.png" id="5_gcv8a"]
+[ext_resource type="Texture2D" uid="uid://b616kdx87h6kh" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Players/Fiery Imp/shot/Sprites/shot-4.png" id="6_lqnfs"]
+[ext_resource type="Script" uid="uid://ccrsdh3nxr46s" path="res://Enemies/collision_damage.gd" id="8_bg0ll"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_bg0ll"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enta0"]
+atlas = ExtResource("2_i3epa")
+region = Rect2(0, 0, 51, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5adqk"]
+atlas = ExtResource("2_i3epa")
+region = Rect2(51, 0, 51, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo1aq"]
+atlas = ExtResource("2_i3epa")
+region = Rect2(102, 0, 51, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2etqg"]
+atlas = ExtResource("2_i3epa")
+region = Rect2(153, 0, 51, 45)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qy3am"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enta0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5adqk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo1aq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2etqg")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_lsa45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bg0ll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gcv8a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lqnfs")
+}],
+"loop": false,
+"name": &"Shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkhki"]
+size = Vector2(26, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnwp"]
+size = Vector2(28, 43)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0r44m"]
+radius = 12.0
+height = 42.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bg0ll"]
+radius = 350.0057
+
+[node name="Sentry" type="Node2D" groups=["enemies"]]
+script = ExtResource("1_lsa45")
+
+[node name="Sentry" type="CharacterBody2D" parent="."]
+script = ExtResource("1_2n0fh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Sentry"]
+self_modulate = Color(0.9882353, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_bg0ll")
+position = Vector2(-1.4305115e-06, -16)
+sprite_frames = SubResource("SpriteFrames_qy3am")
+animation = &"Shoot"
+frame = 3
+frame_progress = 1.0
+
+[node name="hitbox" type="Area2D" parent="Sentry"]
+
+[node name="hitbox" type="CollisionShape2D" parent="Sentry/hitbox"]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_pkhki")
+
+[node name="collision_damage" type="Area2D" parent="Sentry"]
+script = ExtResource("8_bg0ll")
+
+[node name="collision_damage" type="CollisionShape2D" parent="Sentry/collision_damage"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_cvnwp")
+
+[node name="Collision" type="CollisionShape2D" parent="Sentry"]
+shape = SubResource("CapsuleShape2D_0r44m")
+
+[node name="Player_Detect" type="Area2D" parent="Sentry"]
+
+[node name="Player_detect" type="CollisionShape2D" parent="Sentry/Player_Detect"]
+shape = SubResource("CircleShape2D_bg0ll")
+
+[node name="Timer" type="Timer" parent="Sentry"]
+
+[connection signal="body_entered" from="Sentry/Player_Detect" to="Sentry" method="_on_player_detect_body_entered"]
+[connection signal="body_exited" from="Sentry/Player_Detect" to="Sentry" method="_on_player_detect_body_exited"]
+[connection signal="timeout" from="Sentry/Timer" to="Sentry" method="_on_timer_timeout"]

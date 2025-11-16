@@ -1,0 +1,114 @@
+[gd_scene load_steps=15 format=3 uid="uid://dpv2ugc54180t"]
+
+[ext_resource type="Script" uid="uid://cbafpfivl3iag" path="res://Enemies/enemies.gd" id="1_sr3t5"]
+[ext_resource type="Script" uid="uid://btgwypyop6skj" path="res://Enemies/goblin.gd" id="2_tmmqw"]
+[ext_resource type="Texture2D" uid="uid://chmvqw4a5ibxd" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Enemies and NPC/enemy-ghost/Sprites/Particles/transparent-particles-export1.png" id="3_kg2kb"]
+[ext_resource type="Texture2D" uid="uid://bgmi4rc6k0xxq" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Enemies and NPC/enemy-ghost/Sprites/Particles/transparent-particles-export6.png" id="4_uoy6b"]
+[ext_resource type="Texture2D" uid="uid://drc7xkti00alw" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Enemies and NPC/enemy-ghost/Sprites/Particles/transparent-particles-export2.png" id="5_omxdv"]
+[ext_resource type="Texture2D" uid="uid://bkdn7ptj0wfbx" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Enemies and NPC/enemy-ghost/Sprites/Particles/transparent-particles-export5.png" id="6_e6avi"]
+[ext_resource type="Texture2D" uid="uid://c004jckqm06j8" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Enemies and NPC/enemy-ghost/Sprites/Particles/transparent-particles-export3.png" id="7_dgesl"]
+[ext_resource type="Texture2D" uid="uid://bp0kp6efj42pp" path="res://Sunny Land Collection Files/Sunny Land Collection Files/Assets/Characters/Enemies and NPC/enemy-ghost/Sprites/Particles/transparent-particles-export4.png" id="8_wtebx"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kg2kb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m2ssi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kg2kb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uoy6b")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_omxdv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_e6avi")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_omxdv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_dgesl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wtebx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_e6avi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uoy6b")
+}],
+"loop": true,
+"name": &"Shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hvpfr"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g18g5"]
+radius = 169.00296
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kg2kb"]
+height = 24.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kg2kb"]
+size = Vector2(22, 24)
+
+[node name="Goblin" type="Node2D" groups=["enemies"]]
+script = ExtResource("1_sr3t5")
+
+[node name="Goblin" type="CharacterBody2D" parent="."]
+script = ExtResource("2_tmmqw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Goblin"]
+material = SubResource("CanvasItemMaterial_kg2kb")
+sprite_frames = SubResource("SpriteFrames_m2ssi")
+animation = &"Shoot"
+
+[node name="hitbox" type="Area2D" parent="Goblin"]
+visible = false
+
+[node name="hitbox" type="CollisionShape2D" parent="Goblin/hitbox"]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_hvpfr")
+
+[node name="Player_Detect" type="Area2D" parent="Goblin"]
+visible = false
+position = Vector2(-16, -11)
+
+[node name="Player_Detect" type="CollisionShape2D" parent="Goblin/Player_Detect"]
+position = Vector2(16, 11)
+shape = SubResource("CircleShape2D_g18g5")
+
+[node name="Collision" type="CollisionShape2D" parent="Goblin"]
+visible = false
+position = Vector2(0, 6)
+shape = SubResource("CapsuleShape2D_kg2kb")
+
+[node name="Timer" type="Timer" parent="Goblin"]
+
+[node name="collision_damage" type="Area2D" parent="Goblin"]
+visible = false
+
+[node name="collision_damage" type="CollisionShape2D" parent="Goblin/collision_damage"]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_kg2kb")
+
+[connection signal="body_entered" from="Goblin/Player_Detect" to="Goblin" method="_on_player_detect_body_entered"]
+[connection signal="body_exited" from="Goblin/Player_Detect" to="Goblin" method="_on_player_detect_body_exited"]
+[connection signal="timeout" from="Goblin/Timer" to="Goblin" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Goblin/collision_damage" to="Goblin" method="_on_collision_damage_body_entered"]

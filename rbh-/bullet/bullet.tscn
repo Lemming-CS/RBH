@@ -1,0 +1,106 @@
+[gd_scene load_steps=14 format=3 uid="uid://dc08gmtufho7c"]
+
+[ext_resource type="Script" uid="uid://bvnay4jldeai4" path="res://bullet/bullet.gd" id="1_6wip1"]
+[ext_resource type="Texture2D" uid="uid://c2rrob8w2wtop" path="res://bullet/bullet.png" id="2_0qjqd"]
+[ext_resource type="Texture2D" uid="uid://gwy4uulgchr4" path="res://bullet/New Piskel (2).png" id="3_0qjqd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7j2ep"]
+radius = 8.062258
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvnxm"]
+atlas = ExtResource("3_0qjqd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynyjt"]
+atlas = ExtResource("3_0qjqd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3udht"]
+atlas = ExtResource("3_0qjqd")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6wip1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0qjqd")
+}],
+"loop": true,
+"name": &"Fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvnxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvnxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynyjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynyjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3udht")
+}],
+"loop": false,
+"name": &"Hit",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_0qjqd"]
+offsets = PackedFloat32Array(0.041176498, 0.3018868, 0.6509434)
+colors = PackedColorArray(0.6056738, 1.6605109e-06, 3.85046e-07, 1, 0.93333334, 0.93333334, 0.2901961, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xvnxm"]
+gradient = SubResource("Gradient_0qjqd")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_ynyjt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_3udht"]
+curve = SubResource("Curve_ynyjt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_86agt"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(5, 5, 0)
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+spread = 180.0
+initial_velocity_min = 205.87999
+initial_velocity_max = 258.22998
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5999999
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_3udht")
+color = Color(1, 0.8117647, 0.7372549, 1)
+color_ramp = SubResource("GradientTexture1D_xvnxm")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+turbulence_enabled = true
+
+[node name="bullet" type="Area2D"]
+script = ExtResource("1_6wip1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7j2ep")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 2)
+sprite_frames = SubResource("SpriteFrames_6wip1")
+animation = &"Hit"
+speed_scale = 7.0
+
+[node name="particles" type="GPUParticles2D" parent="."]
+amount = 50
+lifetime = 0.45
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_86agt")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

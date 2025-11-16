@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://pcto2fslyult"]
+
+[ext_resource type="Texture2D" uid="uid://3fg3bxijri83" path="res://Rooms/Props/New Piskel (3).png" id="1_0fdmm"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_udg17"]
+
+[sub_resource type="Gradient" id="Gradient_2qe3l"]
+offsets = PackedFloat32Array(0, 0.9936709)
+colors = PackedColorArray(0.6627451, 1, 0.3372549, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fyugu"]
+gradient = SubResource("Gradient_2qe3l")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.4864865, 0.490991)
+fill_to = Vector2(0.7657658, 0.7792793)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ldy8l"]
+size = Vector2(2, 9.5)
+
+[node name="Torch" type="StaticBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_udg17")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, -15.999992)
+scale = Vector2(-4.434664, 3.8263848)
+color = Color(0.8655085, 0.6290152, 0.10657316, 1)
+energy = 3.33
+texture = SubResource("GradientTexture2D_fyugu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 19.75)
+shape = SubResource("RectangleShape2D_ldy8l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 2)
+scale = Vector2(1, 1.65625)
+texture = ExtResource("1_0fdmm")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, -21)

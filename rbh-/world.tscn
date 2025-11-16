@@ -1,0 +1,103 @@
+[gd_scene load_steps=10 format=3 uid="uid://cnl3d22x7u54b"]
+
+[ext_resource type="PackedScene" uid="uid://dqgdsoeek52gj" path="res://player/Player.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://dc08gmtufho7c" path="res://bullet/bullet.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://ddqm4i3t76rsv" path="res://Enemy bullets/Blue_bullet.tscn" id="5_dwbse"]
+[ext_resource type="PackedScene" uid="uid://ctgm0l3lslybs" path="res://Enemy bullets/Red_bullet.tscn" id="6_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://pcto2fslyult" path="res://Rooms/Props/Torch.tscn" id="7_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://dhxi7oeko05qk" path="res://Rooms/start_room.tscn" id="8_gbfbk"]
+
+[sub_resource type="GDScript" id="GDScript_tlwt5"]
+script/source = "extends Label
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	text = \"HP: \" + str(Game.PlayerHP)
+"
+
+[sub_resource type="GDScript" id="GDScript_aqk2v"]
+script/source = "extends Label
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	text = \"Gold: \" + str(Game.Gold)
+"
+
+[sub_resource type="GDScript" id="GDScript_036b0"]
+script/source = "extends Label
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	text = \"XP: \" + str(Game.XP)
+"
+
+[node name="World" type="Node2D"]
+
+[node name="bullet" type="Node2D" parent="."]
+
+[node name="bullet" parent="bullet" instance=ExtResource("3_tlwt5")]
+position = Vector2(-611, -293)
+
+[node name="enemy bullets" type="Node2D" parent="."]
+
+[node name="Blue bullet" parent="enemy bullets" instance=ExtResource("5_dwbse")]
+position = Vector2(-40, -15)
+
+[node name="Red Bullet" parent="enemy bullets" instance=ExtResource("6_pkg7o")]
+position = Vector2(-59, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HP" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HP"
+script = SubResource("GDScript_tlwt5")
+
+[node name="Gold" type="Label" parent="CanvasLayer"]
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 63.0
+text = "Gold"
+script = SubResource("GDScript_aqk2v")
+
+[node name="XP" type="Label" parent="CanvasLayer"]
+offset_left = 1.0
+offset_top = 21.0
+offset_right = 41.0
+offset_bottom = 44.0
+text = "XP"
+script = SubResource("GDScript_036b0")
+
+[node name="Player" type="Node2D" parent="."]
+
+[node name="Player" parent="Player" instance=ExtResource("2_fj7yv")]
+position = Vector2(239, 149)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="StaticBody2D" parent="." instance=ExtResource("7_pkg7o")]
+position = Vector2(805, 213)
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="Start_room" parent="Rooms" instance=ExtResource("8_gbfbk")]
+position = Vector2(1, 4)
